@@ -13,7 +13,7 @@
         },
         {
           "version": "1.4",
-          "status": "Proposed",
+          "status": "In development",
           "title": "Project Foundation",
           "description": "Establish the first shared RSI Enhanced Core foundations and introduce the proposed RSI Enhanced Progress Tracker, supported by basic data, synchronisation, resource, compatibility, event and diagnostics capabilities."
         },
@@ -24,7 +24,7 @@
           "description": "Expand development tracking with historical timelines, development team context, source-backed findings, watchlists and notifications."
         }
       ],
-      "note": "Future features and allocations are proposals and depend on feasibility, testing, development progress and feedback."
+      "note": "Features and allocations are tentative and depend on feasibility, testing, development progress and feedback. All subject to change."
     },
     {
       "label": "Generation II",
@@ -56,7 +56,7 @@
           "description": "Explore structured Patch Notes, ship- and gameplay-specific relevance, release comparisons, known-issue tracking and historical patch archives."
         }
       ],
-      "note": "These concepts are not commitments; their scope and order may change."
+      "note": "Features and allocations are tentative and depend on feasibility, testing, development progress and feedback. All subject to change."
     },
     {
       "label": "Generation III",
@@ -82,7 +82,7 @@
           "description": "Expand visual and density controls, accessibility, data import and export, performance profiles and storage management."
         }
       ],
-      "note": "No completion percentages or firm release dates are assigned to proposed work."
+      "note": "Features and allocations are tentative and depend on feasibility, testing, development progress and feedback. All subject to change."
     },
     {
       "label": "Generation IV",
@@ -120,7 +120,7 @@
           "description": "Explore relevant development digests, personalised discovery, expanded fleet intelligence, connected watchlists and dashboard features."
         }
       ],
-      "note": "This long-range vision is especially subject to change as earlier work is evaluated."
+      "note": "Features and allocations are tentative and depend on feasibility, testing, development progress and feedback. All subject to change."
     }
   ],
   "technologies": [
@@ -231,4 +231,3 @@
   ],
   "footerNote": "All roadmap features, technology stages and timeframes are provisional. The plan may change with technical discoveries, compatibility work, testing, community feedback and maintenance needs. RSI Enhanced remains an independent community project; these plans do not imply access to unpublished CIG information."
 }
-
