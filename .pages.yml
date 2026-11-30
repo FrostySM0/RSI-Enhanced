@@ -1,0 +1,131 @@
+media:
+  input: website/assets/uploads
+  output: /website/assets/uploads
+
+content:
+  - name: news
+    label: News articles
+    type: collection
+    path: _news
+    filename: "{primary}.md"
+    create:
+      label: Add news article
+    view:
+      fields: [title, date, category, published]
+      primary: title
+      sort: [date, title]
+      search: [title, category, description]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+        description: Publication date used to order articles. Pages CMS does not schedule a later site rebuild.
+      - name: category
+        type: string
+        required: true
+        description: Short label shown above the article title.
+      - name: description
+        type: text
+        required: true
+        description: Short summary shown on the News page and in search previews.
+      - name: published
+        type: boolean
+        default: false
+        description: Turn this on to publish the article. New articles start as drafts.
+      - name: featured
+        type: boolean
+        default: false
+        description: Give this article the larger featured treatment on the News page.
+      - name: meta_note
+        type: string
+        description: Optional short note shown beside the article category.
+      - name: body
+        type: rich-text
+        required: true
+        options:
+          format: html
+          html:
+            keep: [div.article-table-wrap, aside.article-roadmap-link, p.article-disclaimer]
+
+  - name: roadmap
+    label: Roadmap
+    type: file
+    path: _data/roadmap.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: generations
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{fields.label}: {fields.title}"
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: timeframe
+            type: string
+            description: Mark provisional timeframes as tentative.
+          - name: milestones
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.version} — {fields.title}"
+            fields:
+              - name: version
+                type: string
+                required: true
+              - name: status
+                type: select
+                options:
+                  values: [Released, In development, Proposed]
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+          - name: note
+            type: text
+      - name: technologies
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.code} — {fields.title}"
+        fields:
+          - name: code
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: purpose
+            type: text
+            required: true
+          - name: foundation
+            type: string
+          - name: expansion
+            type: string
+          - name: maturity
+            type: string
+      - name: footerNote
+        type: text
+
+settings:
+  content:
+    merge: true
+
