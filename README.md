@@ -50,3 +50,19 @@ Your preferences and saved items are kept in your browser’s local extension st
 There are many other areas of the site that has been redesigned I would invite you to explore the site and see how different it looks.
 
 Star Citizen , Squadron 42 , Roberts Space Industries , and Cloud Imperium  are registered trademarks of Cloud Imperium Rights LLC
+
+
+### Project website content
+
+The website uses GitHub Pages and Jekyll. Pages CMS edits the content files below; page layouts, section order, styling and components remain in the templates.
+
+- **News articles:** `_news/*.md` — article title, date, category, summary, body, featured state, `meta_note` and visibility.
+- **Roadmap:** `_data/roadmap.json` — generations, milestones, technologies and the roadmap note.
+- **Site settings:** `_data/site_settings.json` — public version/status and News/Roadmap headings and explanatory copy.
+- **Homepage content:** `_data/homepage.json` — homepage wording, quick facts, feature descriptions, setup steps, privacy copy and calls to action.
+- **Screenshot gallery:** `_data/gallery.json` — ordered cards, captions, alt text and descriptions. The Website images library stores uploads in `website/assets/`.
+- **FAQs:** `_data/faq.json` — questions, answers and optional related links.
+- **Navigation and shared links:** `_data/site_links.json` — labels and destinations for navigation, store buttons and the footer.
+- **Release notes:** `_release_notes/*.md` — versioned summaries and grouped changes, displayed newest first.
+
+Pages CMS saves changes as GitHub commits, then GitHub Pages rebuilds the site. This repository is public: setting a News article or release note to unpublished hides it from the generated site, but its source file and Git history remain publicly readable. Do not use draft flags for private material. Pages CMS does not schedule a later rebuild, so publication changes take effect after the next site build. Keep the current public version set to the released version.

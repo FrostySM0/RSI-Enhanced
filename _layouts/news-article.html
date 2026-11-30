@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1721">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title | escape }} — RSI Enhanced</title>
+  <link rel="icon" type="image/png" href="../assets/rsi-enhanced-icon.png">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body class="editorial-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="{{ site.data.site_links.navigation.home_url | relative_url }}" aria-label="RSI Enhanced home">
+        <img src="../assets/rsi-enhanced-icon.png" alt="">
+        <span><small>COMMUNITY PROJECT</small>RSI ENHANCED</span>
+      </a>
+      <div class="topbar-meta"><span class="version-chip">Version {{ site.data.site_settings.current_version | escape }}</span><a class="privacy-shortcut" href="{{ site.data.site_links.navigation.privacy_shortcut_url | relative_url }}">{{ site.data.site_links.navigation.privacy_shortcut_label | escape }} <span aria-hidden="true">↗</span></a></div>
+      <nav class="links" aria-label="Main navigation">
+        <a href="{{ site.data.site_links.navigation.features_url | relative_url }}">{{ site.data.site_links.navigation.features_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.screenshots_url | relative_url }}">{{ site.data.site_links.navigation.screenshots_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.news_url | relative_url }}" aria-current="page">{{ site.data.site_links.navigation.news_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.roadmap_url | relative_url }}">{{ site.data.site_links.navigation.roadmap_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.release_notes_url | relative_url }}">{{ site.data.site_links.navigation.release_notes_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.faq_url | relative_url }}">{{ site.data.site_links.navigation.faq_label | escape }}</a>
+        <a class="button store-button secondary top-store" href="{{ site.data.site_links.navigation.chrome_store_url | escape }}">{{ site.data.site_links.navigation.chrome_store_label | escape }} <span class="button-arrow browser-logo browser-logo--chrome" aria-hidden="true"><img src="../assets/chrome-logo.svg" alt=""></span></a>
+        <a class="button store-button top-store" href="{{ site.data.site_links.navigation.firefox_store_url | escape }}">{{ site.data.site_links.navigation.firefox_store_label | escape }} <span class="button-arrow browser-logo browser-logo--firefox" aria-hidden="true"><img src="../assets/firefox-logo.svg" alt=""></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="page-kicker">{{ page.category | escape }}</div>
+        <h1>{{ page.title | escape }}</h1>
+        <p class="page-hero-copy">{{ page.description | escape }}</p>
+        {% if page.meta_note and page.meta_note != "" %}
+        <div class="article-meta"><span>{{ page.category | escape }}</span><span>{{ page.meta_note | escape }}</span></div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="page-content">
+      <article class="wrap article-layout article-body">
+        {{ content }}
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>{{ site.data.site_settings.site_identity | escape }}</span>
+      <nav class="foot-links" aria-label="Footer links">
+        <a href="{{ site.data.site_links.navigation.home_url | relative_url }}">{{ site.data.site_links.footer.home_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.news_url | relative_url }}" aria-current="page">{{ site.data.site_links.footer.news_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.roadmap_url | relative_url }}">{{ site.data.site_links.footer.roadmap_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.github_url | escape }}">{{ site.data.site_links.footer.github_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.feedback_url | escape }}">{{ site.data.site_links.footer.feedback_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.privacy_url | escape }}">{{ site.data.site_links.footer.privacy_label | escape }}</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

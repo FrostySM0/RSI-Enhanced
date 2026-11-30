@@ -1,0 +1,124 @@
+{
+  "hero": {
+    "eyebrow": "A browser extension for RSI",
+    "heading_start": "Customise",
+    "heading_emphasis": "your RSI experience.",
+    "copy": "Make Spectrum and the RSI website easier to read, navigate and make your own. Choose the features you want, then leave the rest off.",
+    "facts_label": "Extension highlights",
+    "explore_label": "Explore the Field Guide",
+    "quick_facts": [
+      { "value": "106", "label": "Spectrum themes" },
+      { "value": "9", "label": "reply layouts" },
+      { "value": "", "label": "Chrome · Edge · Brave" },
+      { "value": "", "label": "Firefox · Available now" },
+      { "value": "", "label": "Choose features individually" }
+    ]
+  },
+  "field_guide": {
+    "eyebrow": "The Field Guide",
+    "title": "Useful changes for the RSI pages you use.",
+    "intro": "Start with a page that matters to you. Every area has its own controls, so you can customise one part of RSI without changing everything else."
+  },
+  "features": {
+    "spectrum": {
+      "number": "01",
+      "nav_label": "Spectrum",
+      "label": "SPECTRUM",
+      "title": "Make Spectrum feel like yours.",
+      "copy": "Build a more comfortable forum and chat experience. Choose from 106 themes or adjust colours, fonts, text size and forum width. Pick from nine reply layouts, then enable the tools you want for forums, chat, messages, friends, bookmarks, saved threads, advanced search, member profiles and notifications.",
+      "points": [
+        "Set appearance and reply layout separately",
+        "Keep forum, chat and community tools under your control"
+      ],
+      "cta": "See Spectrum in the screenshots",
+      "image": "/website/assets/spectrum-community.png",
+      "image_alt": "Spectrum forum with the RSI Enhanced sidebar and a redesigned topic list",
+      "image_caption": "SPECTRUM COMMUNITY"
+    },
+    "hangar": {
+      "number": "02",
+      "nav_label": "My Hangar",
+      "label": "MY HANGAR",
+      "title": "Find more in your Hangar.",
+      "copy": "Search, filter, sort and organise pledge items with saved views, Collections and favourites. Switch between list or grid layouts, export your collection and open item images at full size. Compare related ships, search Buy Back pledges and review a change report after you refresh Hangar data.",
+      "points": [],
+      "cta": "See the Hangar view",
+      "image": "/website/assets/my-hangar.png",
+      "image_alt": "My Hangar with an organised list of owned ships and vehicles",
+      "image_caption": "MY HANGAR"
+    },
+    "rsi": {
+      "number": "03",
+      "nav_label": "RSI pages",
+      "label": "RSI PAGES",
+      "title": "A clearer way around the RSI site.",
+      "copy": "Optional styling and focused tools cover account pages, the Pledge Store, Ship Matrix, Organizations, Comm-Link, Patch Notes, Roadmap, Funding Goals and Dev Tracker. Use the Verse Data Hub to search public game information from supported RSI pages.",
+      "points": [],
+      "cta": "See more RSI pages",
+      "image": "/website/assets/organizations.png",
+      "image_alt": "RSI Organizations page with an improved extension layout",
+      "image_caption": "RSI WEBSITE"
+    },
+    "tos": {
+      "number": "04",
+      "nav_label": "ToS",
+      "label": "TERMS OF SERVICE",
+      "title": "A clearer way to read the Terms.",
+      "copy": "Browse a clearer Terms of Service layout with a linked contents rail and earlier versions. Choose a past version and use Compare versions to see wording added or removed, section by section.",
+      "points": [],
+      "cta": "Explore the Terms of Service",
+      "image": "/website/assets/ToS.png",
+      "image_alt": "Terms of Service page with contents navigation, earlier versions and a comparison tool",
+      "image_caption": "TERMS OF SERVICE"
+    },
+    "dashboard": {
+      "number": "05",
+      "nav_label": "Dashboard",
+      "label": "PERSONAL DASHBOARD",
+      "title": "Your RSI activity, at a glance.",
+      "copy": "Bring your Hangar, saved Spectrum discussions, Roadmap watchlist, public funding stats and Concierge progress into one dashboard. Your personal data stays on this device, with clear links back to the RSI pages behind each summary.",
+      "points": [],
+      "cta": "Explore the Personal Dashboard",
+      "image": "/website/assets/personal-dashboard.png",
+      "image_alt": "Personal Dashboard bringing together Hangar, Spectrum saves, Roadmap, funding stats and Concierge progress",
+      "image_caption": "PERSONAL DASHBOARD"
+    }
+  },
+  "getting_started": {
+    "eyebrow": "Quick setup",
+    "title": "Get started in three steps",
+    "intro": "Choose your browser’s store, then enable only the RSI Enhanced features you want to use.",
+    "steps": [
+      {
+        "title": "Install from your browser store",
+        "copy": "The extension is available for Chrome, Edge and Brave. It is also available for Firefox via Mozilla Add-ons."
+      },
+      {
+        "title": "Open RSI Enhanced settings",
+        "copy": "Choose the RSI features and appearance options you want to use."
+      },
+      {
+        "title": "Open the RSI website",
+        "copy": "Visit Spectrum or another supported RSI page to see your customizations."
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Privacy, in plain language",
+    "title": "Your saved choices stay in your browser.",
+    "copy": "Settings and saved feature data stay in your browser. RSI Enhanced has no analytics or telemetry and does not send saved data to the developer. Optional tools may request RSI page data, public ship prices from the SC Wiki API, or funding history from Google Sheets when you use them. Read the full policy for details.",
+    "button_label": "Read the privacy policy"
+  },
+  "faq_heading": {
+    "eyebrow": "Common questions",
+    "title": "Questions worth asking.",
+    "intro": "Clear answers about AI, permissions and data before you install."
+  },
+  "closing_cta": {
+    "eyebrow": "Open source",
+    "title": "Take a closer look.",
+    "copy": "Browse the source, follow updates, or send feedback through the RSI Enhanced GitHub project.",
+    "github_label": "Visit the GitHub project",
+    "feedback_label": "Report a bug or request a feature"
+  }
+}

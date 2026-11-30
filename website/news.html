@@ -1,10 +1,13 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1721">
-  <meta name="description" content="News, release updates, and development plans for RSI Enhanced.">
+  <meta name="description" content="{{ site.data.site_settings.news_hero_copy | escape }}">
   <title>News — RSI Enhanced</title>
   <link rel="icon" type="image/png" href="assets/rsi-enhanced-icon.png">
   <link rel="stylesheet" href="site.css">
@@ -13,20 +16,20 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="index.html#top" aria-label="RSI Enhanced home">
+      <a class="brand" href="{{ site.data.site_links.navigation.home_url | relative_url }}" aria-label="RSI Enhanced home">
         <img src="assets/rsi-enhanced-icon.png" alt="">
         <span><small>COMMUNITY PROJECT</small>RSI ENHANCED</span>
       </a>
-      <div class="topbar-meta"><span class="version-chip">Version 1.2.1</span><a class="privacy-shortcut" href="https://frostysm0.github.io/RSI-Enhanced/privacy-policy.html">Privacy first <span aria-hidden="true">↗</span></a></div>
+      <div class="topbar-meta"><span class="version-chip">Version {{ site.data.site_settings.current_version | escape }}</span><a class="privacy-shortcut" href="{{ site.data.site_links.navigation.privacy_shortcut_url | relative_url }}">{{ site.data.site_links.navigation.privacy_shortcut_label | escape }} <span aria-hidden="true">↗</span></a></div>
       <nav class="links" aria-label="Main navigation">
-        <a href="index.html#features">Explore features</a>
-        <a href="index.html#screenshots">Screenshots</a>
-        <a href="news.html" aria-current="page">News</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="index.html#changelog">Release notes</a>
-        <a href="index.html#faq">FAQ</a>
-        <a class="button store-button secondary top-store" href="https://chromewebstore.google.com/detail/rsi-enhanced/dhpcnkklknjpbncbebljoefdnkikgcmi">Add to Chrome <span class="button-arrow browser-logo browser-logo--chrome" aria-hidden="true"><img src="assets/chrome-logo.svg" alt=""></span></a>
-        <a class="button store-button top-store" href="https://addons.mozilla.org/en-GB/firefox/addon/rsi-enhanced/">Add to Firefox <span class="button-arrow browser-logo browser-logo--firefox" aria-hidden="true"><img src="assets/firefox-logo.svg" alt=""></span></a>
+        <a href="{{ site.data.site_links.navigation.features_url | relative_url }}">{{ site.data.site_links.navigation.features_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.screenshots_url | relative_url }}">{{ site.data.site_links.navigation.screenshots_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.news_url | relative_url }}" aria-current="page">{{ site.data.site_links.navigation.news_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.roadmap_url | relative_url }}">{{ site.data.site_links.navigation.roadmap_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.release_notes_url | relative_url }}">{{ site.data.site_links.navigation.release_notes_label | escape }}</a>
+        <a href="{{ site.data.site_links.navigation.faq_url | relative_url }}">{{ site.data.site_links.navigation.faq_label | escape }}</a>
+        <a class="button store-button secondary top-store" href="{{ site.data.site_links.navigation.chrome_store_url | escape }}">{{ site.data.site_links.navigation.chrome_store_label | escape }} <span class="button-arrow browser-logo browser-logo--chrome" aria-hidden="true"><img src="assets/chrome-logo.svg" alt=""></span></a>
+        <a class="button store-button top-store" href="{{ site.data.site_links.navigation.firefox_store_url | escape }}">{{ site.data.site_links.navigation.firefox_store_label | escape }} <span class="button-arrow browser-logo browser-logo--firefox" aria-hidden="true"><img src="assets/firefox-logo.svg" alt=""></span></a>
       </nav>
     </div>
   </header>
@@ -35,15 +38,15 @@
     <section class="page-hero">
       <div class="wrap page-hero-grid">
         <div>
-          <div class="page-kicker">Project updates</div>
-          <h1>News from RSI Enhanced</h1>
-          <p class="page-hero-copy">Updates on releases, improvements, and the future direction of the extension.</p>
+          <div class="page-kicker">{{ site.data.site_settings.news_hero_kicker | escape }}</div>
+          <h1>{{ site.data.site_settings.news_hero_title | escape }}</h1>
+          <p class="page-hero-copy">{{ site.data.site_settings.news_hero_copy | escape }}</p>
         </div>
         <aside class="page-hero-aside" aria-label="Release status">
-          <small>Current public release</small>
-          <strong>Version 1.2.1</strong>
-          <p>Version 1.3 is in development. Follow the roadmap for the proposed work ahead.</p>
-          <a class="chapter-cta" href="roadmap.html">Explore the roadmap <span aria-hidden="true">↗</span></a>
+          <small>{{ site.data.site_settings.current_release_label | escape }}</small>
+          <strong>Version {{ site.data.site_settings.current_version | escape }}</strong>
+          <p>{{ site.data.site_settings.upcoming_release_message | escape }}</p>
+          <a class="chapter-cta" href="{{ site.data.site_links.navigation.roadmap_url | relative_url }}">{{ site.data.site_settings.news_roadmap_link_label | escape }} <span aria-hidden="true">↗</span></a>
         </aside>
       </div>
     </section>
@@ -51,34 +54,52 @@
     <section class="page-content">
       <div class="wrap">
         <div class="page-section-heading">
-          <h2>Project vision</h2>
-          <p>Long-term plans are proposals and may change as development and testing progress.</p>
+          <h2>{{ site.data.site_settings.news_list_title | escape }}</h2>
+          <p>{{ site.data.site_settings.news_list_copy | escape }}</p>
         </div>
-        <a class="news-featured" href="news/the-future-of-rsi-enhanced.html">
+        {% assign published_news = site.news | where: "published", true %}
+        {% assign featured_news = published_news | where: "featured", true | sort: "date" | reverse %}
+        {% assign regular_news = published_news | where: "featured", false | sort: "date" | reverse %}
+        {% for item in featured_news %}
+        <a class="news-featured" href="{{ item.url | relative_url }}">
           <div>
-            <div class="page-kicker">Long-term development vision</div>
-            <h2>The Future of RSI Enhanced: Building the Next Generation</h2>
-            <p>Introducing our long-term development vision, new underlying technologies and the evolution of RSI Enhanced into a more intelligent, connected and personalised Star Citizen experience.</p>
+            <div class="page-kicker">{{ item.category | escape }}</div>
+            <h2>{{ item.title | escape }}</h2>
+            <p>{{ item.description | escape }}</p>
           </div>
           <span class="news-featured-arrow" aria-hidden="true">↗</span>
         </a>
+        {% endfor %}
+        {% if regular_news.size > 0 %}
+        <div class="news-list">
+          {% for item in regular_news %}
+          <a class="news-featured" href="{{ item.url | relative_url }}">
+            <div>
+              <div class="page-kicker">{{ item.category | escape }}</div>
+              <h2>{{ item.title | escape }}</h2>
+              <p>{{ item.description | escape }}</p>
+            </div>
+            <span class="news-featured-arrow" aria-hidden="true">↗</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap foot">
-      <span>RSI Enhanced · An independent browser extension for Star Citizen’s RSI website.</span>
+      <span>{{ site.data.site_settings.site_identity | escape }}</span>
       <nav class="foot-links" aria-label="Footer links">
-        <a href="index.html#top">Home</a>
-        <a href="news.html" aria-current="page">News</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="https://github.com/FrostySM0/RSI-Enhanced">GitHub</a>
-        <a href="https://github.com/FrostySM0/RSI-Enhanced/issues">Report a bug or request a feature</a>
-        <a href="https://frostysm0.github.io/RSI-Enhanced/privacy-policy.html">Privacy policy</a>
+        <a href="{{ site.data.site_links.navigation.home_url | relative_url }}">{{ site.data.site_links.footer.home_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.news_url | relative_url }}" aria-current="page">{{ site.data.site_links.footer.news_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.roadmap_url | relative_url }}">{{ site.data.site_links.footer.roadmap_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.github_url | escape }}">{{ site.data.site_links.footer.github_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.feedback_url | escape }}">{{ site.data.site_links.footer.feedback_label | escape }}</a>
+        <a href="{{ site.data.site_links.footer.privacy_url | escape }}">{{ site.data.site_links.footer.privacy_label | escape }}</a>
       </nav>
     </div>
   </footer>
 </body>
 </html>
-

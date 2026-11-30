@@ -1,0 +1,38 @@
+{
+  "navigation": {
+    "home_url": "/",
+    "features_label": "Explore features",
+    "features_url": "/#features",
+    "screenshots_label": "Screenshots",
+    "screenshots_url": "/#screenshots",
+    "news_label": "News",
+    "news_url": "/website/news.html",
+    "roadmap_label": "Roadmap",
+    "roadmap_url": "/website/roadmap.html",
+    "release_notes_label": "Release notes",
+    "release_notes_url": "/#changelog",
+    "faq_label": "FAQ",
+    "faq_url": "/#faq",
+    "chrome_store_label": "Add to Chrome",
+    "chrome_store_url": "https://chromewebstore.google.com/detail/rsi-enhanced/dhpcnkklknjpbncbebljoefdnkikgcmi",
+    "firefox_store_label": "Add to Firefox",
+    "firefox_store_url": "https://addons.mozilla.org/en-GB/firefox/addon/rsi-enhanced/",
+    "privacy_shortcut_label": "Privacy first",
+    "privacy_shortcut_url": "/#privacy"
+  },
+  "footer": {
+    "home_label": "Home",
+    "github_label": "GitHub",
+    "github_url": "https://github.com/FrostySM0/RSI-Enhanced",
+    "feedback_label": "Report a bug or request a feature",
+    "feedback_url": "https://github.com/FrostySM0/RSI-Enhanced/issues",
+    "news_label": "News",
+    "news_url": "/website/news.html",
+    "roadmap_label": "Roadmap",
+    "roadmap_url": "/website/roadmap.html",
+    "faq_label": "FAQ",
+    "faq_url": "/#faq",
+    "privacy_label": "Privacy policy",
+    "privacy_url": "https://frostysm0.github.io/RSI-Enhanced/privacy-policy.html"
+  }
+}

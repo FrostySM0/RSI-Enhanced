@@ -8,6 +8,13 @@ import test from 'node:test';
 const rootDir = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const siteDir = resolve(rootDir, 'website');
 const scriptPath = resolve(siteDir, 'gallery-carousel.js');
+const gallery = JSON.parse(readFileSync(resolve(rootDir, '_data/gallery.json'), 'utf8'));
+const defaultSlides = gallery.slides.map((slide) => ({
+  title: slide.title,
+  source: slide.image.replace(/^\/website\/assets\//, ''),
+  alt: slide.alt,
+  description: slide.description,
+}));
 
 class Element {
   constructor(dataset = {}, inside = false) {
@@ -35,7 +42,7 @@ class Element {
   close() { this.open = false; }
 }
 
-function createHarness({ reducedMotion = false, assetBase = 'assets/' } = {}) {
+function createHarness({ reducedMotion = false, assetBase = 'assets/', slides = defaultSlides } = {}) {
   assert.ok(existsSync(scriptPath), 'the carousel runtime should exist so its real behavior can be exercised');
   const source = readFileSync(scriptPath, 'utf8');
   const image = new Element();
@@ -48,7 +55,13 @@ function createHarness({ reducedMotion = false, assetBase = 'assets/' } = {}) {
   const description = new Element();
   const counter = new Element();
   const announcement = new Element();
-  const dots = Array.from({ length: 10 }, (_, index) => new Element({ carouselSlide: String(index) }, true));
+  const dots = slides.map((slide, index) => new Element({
+    carouselSlide: String(index),
+    slideTitle: slide.title,
+    slideSource: slide.source,
+    slideAlt: slide.alt,
+    slideDescription: slide.description,
+  }, true));
   const elements = new Map([
     ['[data-carousel-image]', image],
     ['[data-carousel-lightbox]', lightbox],
@@ -106,24 +119,25 @@ function createHarness({ reducedMotion = false, assetBase = 'assets/' } = {}) {
   return { image, title, description, counter, announcement, dots, root, media, document, timerMap, fireTimer, dispatch, lightbox, fullImage, openImage, closeLightbox };
 }
 
-test('feature carousel shows one labelled slide, ten accessible selectors, and the theme caveat', () => {
+test('feature carousel shows one labelled slide, CMS-generated accessible selectors, and the theme caveat', () => {
   const html = readFileSync(resolve(siteDir, 'index.html'), 'utf8');
   const css = readFileSync(resolve(siteDir, 'site.css'), 'utf8');
   const section = html.match(/<section\b[^>]*id="screenshots"[^>]*>[\s\S]*?<\/section>/i)?.[0] ?? '';
 
   assert.match(section, /data-feature-carousel[^>]*role="region"/i);
   assert.match(section, /aria-roledescription="carousel"/i);
-  assert.match(section, /data-carousel-image[^>]*src="assets\/spectrum-community\.png"/i);
+  assert.match(section, /data-carousel-image[^>]*src="\{\{ first_slide\.image \| relative_url \}\}"/i);
   assert.equal([...section.matchAll(/<img\b/gi)].length, 2,
     'the lightbox image should be present without loading a second screenshot in advance');
   assert.match(section, /data-carousel-open[^>]*aria-label="Open full-size screenshot"/i);
   assert.match(section, /<dialog[^>]*data-carousel-lightbox/i);
   assert.match(section, /data-carousel-full-image(?![^>]*\bsrc=)/i,
     'the full-size image should not load until a visitor opens it');
-  assert.equal([...section.matchAll(/data-carousel-slide="(?:[0-9])"/g)].length, 10,
-    'there should be one selector for each of the ten feature slides');
-  assert.match(section, /explore ten parts/i);
-  assert.match(section, /different included themes/i,
+  assert.match(section, /\{% for slide in site\.data\.gallery\.slides %\}[\s\S]*?data-slide-title="\{\{ slide\.title \| escape \}\}"[\s\S]*?data-slide-source=/i,
+    'each CMS gallery item should provide the title, image source, alt text, and description to its selector');
+  assert.equal(gallery.slides.length, 11, 'the seeded gallery should preserve the eleven existing feature slides');
+  assert.match(gallery.description, /explore eleven parts/i);
+  assert.match(gallery.description, /different included themes/i,
     'visitors should know the screenshots show different included themes');
   assert.match(section, /data-carousel-action="previous"[^>]*aria-label="Previous screenshot"/i);
   assert.match(section, /data-carousel-action="next"[^>]*aria-label="Next screenshot"/i);
@@ -155,7 +169,7 @@ test('carousel starts with the Spectrum screenshot and only loads the active sli
   assert.equal(image.getAttribute('alt'), 'Spectrum community with forums, chat lobbies, saved threads and the RSI Enhanced sidebar');
   assert.equal(title.textContent, 'Spectrum Community');
   assert.match(description.textContent, /forums, chat lobbies and saved threads/i);
-  assert.equal(counter.textContent, '01 / 10');
+  assert.equal(counter.textContent, '01 / 11');
   assert.equal(dots[0].getAttribute('aria-current'), 'true');
   assert.equal(dots[0].getAttribute('aria-label'), 'Show Spectrum Community');
   assert.equal(dots[1].getAttribute('aria-current'), null);
@@ -174,7 +188,7 @@ test('manual navigation updates the slide and wraps at both ends', () => {
   assert.equal(image.classList.contains('is-changing'), false);
   assert.equal(title.textContent, 'Funding Stats');
   assert.match(description.textContent, /live totals and open detailed history charts/i);
-  assert.equal(counter.textContent, '02 / 10');
+  assert.equal(counter.textContent, '02 / 11');
   assert.equal(dots[1].getAttribute('aria-current'), 'true');
   assert.match(announcement.textContent, /Funding Stats/);
 
@@ -182,21 +196,21 @@ test('manual navigation updates the slide and wraps at both ends', () => {
   assert.equal(title.textContent, 'Spectrum Community');
   dispatch('click', dots[2]);
   assert.equal(title.textContent, 'Roadmap Release View');
-  assert.equal(counter.textContent, '03 / 10');
+  assert.equal(counter.textContent, '03 / 11');
   assert.equal(dots[2].getAttribute('aria-current'), 'true');
   dispatch('click', previous);
   assert.equal(image.getAttribute('src'), 'assets/funding-stats.png');
   dispatch('click', previous);
   assert.equal(image.getAttribute('src'), 'assets/spectrum-community.png');
   dispatch('click', previous);
-  assert.equal(image.getAttribute('src'), 'assets/personal-dashboard.png');
-  assert.equal(title.textContent, 'Personal Dashboard');
-  assert.equal(counter.textContent, '10 / 10');
+  assert.equal(image.getAttribute('src'), 'assets/ToS.png');
+  assert.equal(title.textContent, 'Terms of Service');
+  assert.equal(counter.textContent, '11 / 11');
   dispatch('click', next);
   assert.equal(title.textContent, 'Spectrum Community');
 });
 
-test('all ten feature captions are concise and each screenshot asset exists locally', () => {
+test('all eleven feature captions are concise and each screenshot asset exists locally', () => {
   const { image, title, description, dots, dispatch } = createHarness();
   const expected = [
     ['Spectrum Community', 'spectrum-community.png'],
@@ -209,6 +223,7 @@ test('all ten feature captions are concise and each screenshot asset exists loca
     ['Comm-Link', 'comm-link.png'],
     ['My Hangar', 'my-hangar.png'],
     ['Personal Dashboard', 'personal-dashboard.png'],
+    ['Terms of Service', 'ToS.png'],
   ];
 
   expected.forEach(([expectedTitle, filename], index) => {
@@ -233,17 +248,17 @@ test('Spectrum Community uses the full-resolution screenshot dimensions', () => 
   for (const html of htmlPages) assert.match(html, /data-carousel-image[^>]*width="2547" height="1273"/i);
 });
 
-test('both entry pages reference the matching ten-slide gallery and carousel script', () => {
+test('both entry pages reference the CMS gallery and carousel script', () => {
   const rootHtml = readFileSync(resolve(rootDir, 'index.html'), 'utf8');
   const websiteHtml = readFileSync(resolve(siteDir, 'index.html'), 'utf8');
-  for (const [html, imagePath, assetBase, scriptPath] of [
-    [rootHtml, 'website/assets/spectrum-community.png', 'website/assets/', 'website/gallery-carousel.js'],
-    [websiteHtml, 'assets/spectrum-community.png', 'assets/', 'gallery-carousel.js'],
+  for (const [html, assetBase, scriptPath] of [
+    [rootHtml, 'website/assets/', 'website/gallery-carousel.js'],
+    [websiteHtml, 'assets/', 'gallery-carousel.js'],
   ]) {
     const section = html.match(/<section\b[^>]*id="screenshots"[^>]*>[\s\S]*?<\/section>/i)?.[0] ?? '';
-    assert.ok(section.includes(`src="${imagePath}"`));
     assert.ok(section.includes(`data-carousel-asset-base="${assetBase}"`));
-    assert.equal([...section.matchAll(/data-carousel-slide="(?:[0-9])"/g)].length, 10);
+    assert.match(section, /\{% for slide in site\.data\.gallery\.slides %\}/);
+    assert.match(section, /data-slide-description="\{\{ slide\.description \| escape \}\}"/);
     assert.ok(html.includes(`<script src="${scriptPath}" defer></script>`));
   }
 });
@@ -254,6 +269,9 @@ test('Pages-root carousel resolves slides from its website asset folder', () => 
 
   dispatch('click', next);
   assert.equal(image.getAttribute('src'), 'website/assets/funding-stats.png');
+  dispatch('click', new Element({ carouselSlide: '10' }, true));
+  assert.equal(image.getAttribute('src'), 'website/assets/ToS.png');
+  assert.equal(image.getAttribute('alt'), 'Terms of Service page with contents navigation, earlier versions and a comparison tool');
 });
 
 test('autoplay pauses for hover, focus, hidden pages and reduced motion, then resumes safely', () => {
@@ -293,4 +311,27 @@ test('autoplay pauses for hover, focus, hidden pages and reduced motion, then re
 
   const reduced = createHarness({ reducedMotion: true });
   assert.equal(reduced.timerMap.size, 0, 'reduced-motion users should never start autoplay');
+});
+
+test('carousel slide count and content come from its CMS-authored selectors', () => {
+  const slides = [
+    { title: 'First', source: 'custom/first.webp', alt: 'First image', description: 'First description.' },
+    { title: 'Second', source: 'custom/second.webp', alt: 'Second image', description: 'Second description.' },
+    { title: 'Third', source: 'custom/third.webp', alt: 'Third image', description: 'Third description.' },
+  ];
+  const { image, title, description, counter, dots, dispatch } = createHarness({ slides });
+
+  assert.equal(dots.length, 3);
+  assert.equal(image.getAttribute('src'), 'assets/custom/first.webp');
+  assert.equal(image.getAttribute('alt'), 'First image');
+  assert.equal(title.textContent, 'First');
+  assert.equal(description.textContent, 'First description.');
+  assert.equal(counter.textContent, '01 / 03');
+  dispatch('click', new Element({ carouselAction: 'next' }, true));
+  assert.equal(image.getAttribute('src'), 'assets/custom/second.webp');
+  dispatch('click', dots[2]);
+  assert.equal(title.textContent, 'Third');
+  assert.equal(counter.textContent, '03 / 03');
+  dispatch('click', new Element({ carouselAction: 'next' }, true));
+  assert.equal(image.getAttribute('src'), 'assets/custom/first.webp');
 });

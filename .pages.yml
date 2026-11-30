@@ -1,6 +1,9 @@
 media:
-  input: website/assets/uploads
-  output: /website/assets/uploads
+  - name: site-images
+    label: Website images
+    input: website/assets
+    output: /website/assets
+    categories: [image]
 
 content:
   - name: news
@@ -81,6 +84,7 @@ content:
           - name: milestones
             type: object
             list:
+              min: 1
               collapsible:
                 collapsed: true
                 summary: "{fields.version} — {fields.title}"
@@ -90,6 +94,7 @@ content:
                 required: true
               - name: status
                 type: select
+                required: true
                 options:
                   values: [Released, In development, Proposed]
               - name: title
@@ -103,6 +108,7 @@ content:
       - name: technologies
         type: object
         list:
+          min: 1
           collapsible:
             collapsed: true
             summary: "{fields.code} — {fields.title}"
@@ -125,7 +131,509 @@ content:
       - name: footerNote
         type: text
 
+  - name: site-settings
+    label: Site settings
+    type: file
+    path: _data/site_settings.json
+    format: json
+    fields:
+      - name: site_description
+        type: text
+        required: true
+      - name: current_version
+        type: string
+        required: true
+      - name: current_release_label
+        type: string
+        required: true
+      - name: release_status
+        type: string
+        required: true
+      - name: upcoming_release_message
+        type: text
+        required: true
+      - name: news_hero_kicker
+        type: string
+        required: true
+      - name: news_hero_title
+        type: string
+        required: true
+      - name: news_hero_copy
+        type: text
+        required: true
+      - name: news_list_title
+        type: string
+        required: true
+      - name: news_list_copy
+        type: text
+        required: true
+      - name: news_roadmap_link_label
+        type: string
+        required: true
+      - name: roadmap_hero_kicker
+        type: string
+        required: true
+      - name: roadmap_hero_title
+        type: string
+        required: true
+      - name: roadmap_hero_copy
+        type: text
+        required: true
+      - name: roadmap_news_link_label
+        type: string
+        required: true
+      - name: roadmap_status_aria
+        type: string
+        required: true
+      - name: roadmap_released_status
+        type: string
+        required: true
+      - name: roadmap_released_description
+        type: string
+        required: true
+      - name: roadmap_development_status
+        type: string
+        required: true
+      - name: roadmap_development_description
+        type: string
+        required: true
+      - name: roadmap_proposed_status
+        type: string
+        required: true
+      - name: roadmap_proposed_description
+        type: string
+        required: true
+      - name: roadmap_generations_title
+        type: string
+        required: true
+      - name: roadmap_generations_copy
+        type: text
+        required: true
+      - name: roadmap_timeframe_label
+        type: string
+        required: true
+      - name: roadmap_technologies_title
+        type: string
+        required: true
+      - name: roadmap_technologies_copy
+        type: text
+        required: true
+      - name: roadmap_technologies_intro
+        type: text
+        required: true
+      - name: roadmap_foundation_label
+        type: string
+        required: true
+      - name: roadmap_expansion_label
+        type: string
+        required: true
+      - name: roadmap_maturity_label
+        type: string
+        required: true
+      - name: site_identity
+        type: string
+        required: true
+
+  - name: homepage
+    label: Homepage content
+    type: file
+    path: _data/homepage.json
+    format: json
+    fields:
+      - name: hero
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: heading_start
+            type: string
+            required: true
+          - name: heading_emphasis
+            type: string
+            required: true
+          - name: copy
+            type: text
+            required: true
+          - name: facts_label
+            type: string
+            required: true
+          - name: explore_label
+            type: string
+            required: true
+          - name: quick_facts
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{fields.value} {fields.label}"
+            fields:
+              - name: value
+                type: string
+                label: Highlight (leave blank for no number)
+              - name: label
+                type: string
+                required: true
+      - name: field_guide
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+      - name: features
+        type: object
+        fields:
+          - name: spectrum
+            type: object
+            fields: &feature_fields
+              - name: number
+                type: string
+                required: true
+              - name: nav_label
+                type: string
+                required: true
+              - name: label
+                type: string
+                required: true
+              - name: title
+                type: string
+                required: true
+              - name: copy
+                type: text
+                required: true
+              - name: points
+                type: string
+                list: true
+              - name: cta
+                type: string
+                required: true
+              - name: image
+                type: image
+                required: true
+                options:
+                  media: site-images
+              - name: image_alt
+                type: string
+                required: true
+              - name: image_caption
+                type: string
+          - name: hangar
+            type: object
+            fields: *feature_fields
+          - name: rsi
+            type: object
+            fields: *feature_fields
+          - name: tos
+            type: object
+            fields: *feature_fields
+          - name: dashboard
+            type: object
+            fields: *feature_fields
+      - name: getting_started
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: steps
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: copy
+                type: text
+                required: true
+      - name: privacy
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: copy
+            type: text
+            required: true
+          - name: button_label
+            type: string
+            required: true
+      - name: faq_heading
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+      - name: closing_cta
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: copy
+            type: text
+            required: true
+          - name: github_label
+            type: string
+            required: true
+          - name: feedback_label
+            type: string
+            required: true
+
+  - name: screenshot-gallery
+    label: Screenshot gallery
+    type: file
+    path: _data/gallery.json
+    format: json
+    fields:
+      - name: eyebrow
+        type: string
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: slides
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: image
+            type: image
+            required: true
+            options:
+              media: site-images
+          - name: alt
+            type: string
+            required: true
+          - name: description
+            type: text
+            required: true
+
+  - name: faq
+    label: FAQs
+    type: file
+    path: _data/faq.json
+    format: json
+    fields:
+      - name: left_column
+        type: object
+        list:
+          min: 1
+        fields: &faq_fields
+          - name: question
+            type: string
+            required: true
+          - name: answer
+            type: text
+            required: true
+          - name: links
+            type: object
+            list: true
+            fields:
+              - name: label
+                type: string
+                required: true
+              - name: url
+                type: string
+                required: true
+      - name: right_column
+        type: object
+        list:
+          min: 1
+        fields: *faq_fields
+
+  - name: site-links
+    label: Navigation and shared links
+    type: file
+    path: _data/site_links.json
+    format: json
+    fields:
+      - name: navigation
+        type: object
+        fields:
+          - name: home_url
+            type: string
+            required: true
+          - name: features_label
+            type: string
+            required: true
+          - name: features_url
+            type: string
+            required: true
+          - name: screenshots_label
+            type: string
+            required: true
+          - name: screenshots_url
+            type: string
+            required: true
+          - name: news_label
+            type: string
+            required: true
+          - name: news_url
+            type: string
+            required: true
+          - name: roadmap_label
+            type: string
+            required: true
+          - name: roadmap_url
+            type: string
+            required: true
+          - name: release_notes_label
+            type: string
+            required: true
+          - name: release_notes_url
+            type: string
+            required: true
+          - name: faq_label
+            type: string
+            required: true
+          - name: faq_url
+            type: string
+            required: true
+          - name: chrome_store_label
+            type: string
+            required: true
+          - name: chrome_store_url
+            type: string
+            required: true
+          - name: firefox_store_label
+            type: string
+            required: true
+          - name: firefox_store_url
+            type: string
+            required: true
+          - name: privacy_shortcut_label
+            type: string
+            required: true
+          - name: privacy_shortcut_url
+            type: string
+            required: true
+      - name: footer
+        type: object
+        fields:
+          - name: home_label
+            type: string
+            required: true
+          - name: github_label
+            type: string
+            required: true
+          - name: github_url
+            type: string
+            required: true
+          - name: feedback_label
+            type: string
+            required: true
+          - name: feedback_url
+            type: string
+            required: true
+          - name: news_label
+            type: string
+            required: true
+          - name: news_url
+            type: string
+            required: true
+          - name: roadmap_label
+            type: string
+            required: true
+          - name: roadmap_url
+            type: string
+            required: true
+          - name: faq_label
+            type: string
+            required: true
+          - name: faq_url
+            type: string
+            required: true
+          - name: privacy_label
+            type: string
+            required: true
+          - name: privacy_url
+            type: string
+            required: true
+
+  - name: release-notes
+    label: Release notes
+    type: collection
+    path: _release_notes
+    filename: "{primary}.md"
+    create:
+      label: Add release notes
+    view:
+      fields: [version, release_order, summary, published]
+      primary: version
+      sort: [release_order]
+      search: [version, summary]
+      default:
+        sort: release_order
+        order: desc
+    fields:
+      - name: version
+        type: string
+        required: true
+      - name: date
+        type: date
+        description: Optional release date shown with these notes.
+      - name: release_order
+        type: number
+        required: true
+        description: Use a larger number for a newer release so it appears first.
+      - name: summary
+        type: text
+        required: true
+      - name: published
+        type: boolean
+        default: false
+        description: This controls website visibility only. Files saved to the public GitHub repository are publicly readable.
+      - name: groups
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{fields.heading}"
+        fields:
+          - name: heading
+            type: string
+            required: true
+          - name: items
+            type: string
+            list: true
+            required: true
+
 settings:
   content:
     merge: true
-
