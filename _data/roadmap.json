@@ -7,9 +7,9 @@
       "milestones": [
         {
           "version": "1.3",
-          "status": "In development",
+          "status": "Released",
           "title": "Comm-Link Experience",
-          "description": "Redesign Monthly Reports, Roadmap Roundups, Patch Notes and Q&A pages; improve article readability and navigation while preserving native page functionality. Reusable article extraction is intended where practical."
+          "description": "Redesign Monthly Reports, Roadmap Roundups, Patch Notes, Q&A and TWISC articles, with article-specific settings and support for older and future posts."
         },
         {
           "version": "1.4",
