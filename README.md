@@ -18,7 +18,7 @@ RSI Website and Spectrum functions can be turned off if you do not like them. Fo
 
 For detailed functionality and features please read the Detailed User guide.
 
-This only currently supports chromium based browsers. Non-chromium support will be looked at in the future.
+RSI Enhanced is available for Chrome based browsers and for Firefox.
 
 This GitHub serves as a location for the source files for the extension. As per licensing you have permission to download and modify the source code. I only ask that you credit me when feasible.
 
